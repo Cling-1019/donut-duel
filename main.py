@@ -13,9 +13,14 @@ Makes 12. Eat within 4 hours, still faintly warm."""
 
 
 def main():
+    # Gate: the recipe must be 1-1000 chars. Fail loudly instead of
+    # writing an entry the grader would reject.
+    if not 1 <= len(RECIPE) <= 1000:
+        raise SystemExit(f"recipe is {len(RECIPE)} chars, outside the 1-1000 gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(RECIPE)
+    print("chars:", len(RECIPE))
 
 
 if __name__ == "__main__":
